@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://2xrg12fecuqw"]
+
+[ext_resource type="Script" uid="uid://83x2nrjkwpuy" path="res://scripts/TrafficNetwork.gd" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://dgn6cuy5wawoo" path="res://icon.svg" id="2_0xm2m"]
+
+[sub_resource type="Curve2D" id="Curve2D_ig7tw"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 525, 226, 0, 0, 0, 0, 812, 175)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_0xm2m"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 817, 194, 0, 0, 0, 0, 528, 248)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_h2yge"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 220, 437, 0, 0, 0, 0, 298, 217)
+}
+point_count = 2
+
+[node name="Node2D" type="Node2D" unique_id=2059931128 node_paths=PackedStringArray("simulation")]
+script = ExtResource("1_ig7tw")
+simulation = NodePath("TrafficSim_GD")
+
+[node name="TrafficSim_GD" type="TrafficSim_GD" parent="." unique_id=1064725416]
+
+[node name="LaneNode" type="LaneNode" parent="." unique_id=1234381104]
+curve = SubResource("Curve2D_ig7tw")
+
+[node name="CarNode" type="CarNode" parent="LaneNode" unique_id=827906812]
+position = Vector2(580.6809, 216.10548)
+
+[node name="Sprite2D" type="Sprite2D" parent="LaneNode/CarNode" unique_id=1059663441]
+position = Vector2(-3.695488e-06, 0)
+scale = Vector2(0.265625, 0.21875)
+texture = ExtResource("2_0xm2m")
+
+[node name="LaneNode2" type="LaneNode" parent="." unique_id=749403533]
+lane_id = 1
+curve = SubResource("Curve2D_0xm2m")
+
+[node name="LaneNode3" type="LaneNode" parent="." unique_id=600183996]
+lane_id = 2
+curve = SubResource("Curve2D_h2yge")
